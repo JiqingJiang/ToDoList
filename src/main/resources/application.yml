@@ -1,0 +1,41 @@
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 数据源配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/todolist?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+
+  # Redis配置（可选）
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.example.todolist.entity
+  configuration:
+    map-underscore-to-camel-case: true  # 开启驼峰命名转换
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印SQL日志
+
+# JWT配置
+jwt:
+  # 密钥必须至少64个字符（512位）才能用于HS512算法
+  secret: todolist-secret-key-for-jwt-token-generation-2024-must-be-at-least-512-bits-long-for-hs512-algorithm
+  expiration: 604800000  # 7天过期（毫秒）
+
+# 日志配置
+logging:
+  level:
+    org.example.todolist: debug
+    org.springframework: info
